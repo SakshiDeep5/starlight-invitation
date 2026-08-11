@@ -10,33 +10,154 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as CountdownRouteImport } from './routes/countdown'
+import { Route as FinaleRouteImport } from './routes/finale'
+import { Route as GalleryRouteImport } from './routes/gallery'
+import { Route as HostsRouteImport } from './routes/hosts'
+import { Route as JourneyRouteImport } from './routes/journey'
+import { Route as RsvpRouteImport } from './routes/rsvp'
+import { Route as ScheduleRouteImport } from './routes/schedule'
+import { Route as WelcomeRouteImport } from './routes/welcome'
+import { Route as WishesRouteImport } from './routes/wishes'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CountdownRoute = CountdownRouteImport.update({
+  id: '/countdown',
+  path: '/countdown',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FinaleRoute = FinaleRouteImport.update({
+  id: '/finale',
+  path: '/finale',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GalleryRoute = GalleryRouteImport.update({
+  id: '/gallery',
+  path: '/gallery',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HostsRoute = HostsRouteImport.update({
+  id: '/hosts',
+  path: '/hosts',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const JourneyRoute = JourneyRouteImport.update({
+  id: '/journey',
+  path: '/journey',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RsvpRoute = RsvpRouteImport.update({
+  id: '/rsvp',
+  path: '/rsvp',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ScheduleRoute = ScheduleRouteImport.update({
+  id: '/schedule',
+  path: '/schedule',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WelcomeRoute = WelcomeRouteImport.update({
+  id: '/welcome',
+  path: '/welcome',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WishesRoute = WishesRouteImport.update({
+  id: '/wishes',
+  path: '/wishes',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/countdown': typeof CountdownRoute
+  '/finale': typeof FinaleRoute
+  '/gallery': typeof GalleryRoute
+  '/hosts': typeof HostsRoute
+  '/journey': typeof JourneyRoute
+  '/rsvp': typeof RsvpRoute
+  '/schedule': typeof ScheduleRoute
+  '/welcome': typeof WelcomeRoute
+  '/wishes': typeof WishesRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/countdown': typeof CountdownRoute
+  '/finale': typeof FinaleRoute
+  '/gallery': typeof GalleryRoute
+  '/hosts': typeof HostsRoute
+  '/journey': typeof JourneyRoute
+  '/rsvp': typeof RsvpRoute
+  '/schedule': typeof ScheduleRoute
+  '/welcome': typeof WelcomeRoute
+  '/wishes': typeof WishesRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/countdown': typeof CountdownRoute
+  '/finale': typeof FinaleRoute
+  '/gallery': typeof GalleryRoute
+  '/hosts': typeof HostsRoute
+  '/journey': typeof JourneyRoute
+  '/rsvp': typeof RsvpRoute
+  '/schedule': typeof ScheduleRoute
+  '/welcome': typeof WelcomeRoute
+  '/wishes': typeof WishesRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/countdown'
+    | '/finale'
+    | '/gallery'
+    | '/hosts'
+    | '/journey'
+    | '/rsvp'
+    | '/schedule'
+    | '/welcome'
+    | '/wishes'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/countdown'
+    | '/finale'
+    | '/gallery'
+    | '/hosts'
+    | '/journey'
+    | '/rsvp'
+    | '/schedule'
+    | '/welcome'
+    | '/wishes'
+  id:
+    | '__root__'
+    | '/'
+    | '/countdown'
+    | '/finale'
+    | '/gallery'
+    | '/hosts'
+    | '/journey'
+    | '/rsvp'
+    | '/schedule'
+    | '/welcome'
+    | '/wishes'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  CountdownRoute: typeof CountdownRoute
+  FinaleRoute: typeof FinaleRoute
+  GalleryRoute: typeof GalleryRoute
+  HostsRoute: typeof HostsRoute
+  JourneyRoute: typeof JourneyRoute
+  RsvpRoute: typeof RsvpRoute
+  ScheduleRoute: typeof ScheduleRoute
+  WelcomeRoute: typeof WelcomeRoute
+  WishesRoute: typeof WishesRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,22 +169,84 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/countdown': {
+      id: '/countdown'
+      path: '/countdown'
+      fullPath: '/countdown'
+      preLoaderRoute: typeof CountdownRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/finale': {
+      id: '/finale'
+      path: '/finale'
+      fullPath: '/finale'
+      preLoaderRoute: typeof FinaleRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/gallery': {
+      id: '/gallery'
+      path: '/gallery'
+      fullPath: '/gallery'
+      preLoaderRoute: typeof GalleryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/hosts': {
+      id: '/hosts'
+      path: '/hosts'
+      fullPath: '/hosts'
+      preLoaderRoute: typeof HostsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/journey': {
+      id: '/journey'
+      path: '/journey'
+      fullPath: '/journey'
+      preLoaderRoute: typeof JourneyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/rsvp': {
+      id: '/rsvp'
+      path: '/rsvp'
+      fullPath: '/rsvp'
+      preLoaderRoute: typeof RsvpRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/schedule': {
+      id: '/schedule'
+      path: '/schedule'
+      fullPath: '/schedule'
+      preLoaderRoute: typeof ScheduleRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/welcome': {
+      id: '/welcome'
+      path: '/welcome'
+      fullPath: '/welcome'
+      preLoaderRoute: typeof WelcomeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/wishes': {
+      id: '/wishes'
+      path: '/wishes'
+      fullPath: '/wishes'
+      preLoaderRoute: typeof WishesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  CountdownRoute: CountdownRoute,
+  FinaleRoute: FinaleRoute,
+  GalleryRoute: GalleryRoute,
+  HostsRoute: HostsRoute,
+  JourneyRoute: JourneyRoute,
+  RsvpRoute: RsvpRoute,
+  ScheduleRoute: ScheduleRoute,
+  WelcomeRoute: WelcomeRoute,
+  WishesRoute: WishesRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
-import type { getRouter } from './router.tsx'
-import type { startInstance } from './start.ts'
-declare module '@tanstack/react-start' {
-  interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-    config: Awaited<ReturnType<typeof startInstance.getOptions>>
-  }
-}
