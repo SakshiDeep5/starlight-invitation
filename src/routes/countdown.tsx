@@ -109,7 +109,7 @@ function CountdownPage() {
           </svg>
           <TeddyBear
             sleeping
-            className="absolute bottom-16 left-1/2 h-28 w-28 -translate-x-1/2"
+            className="absolute left-1/2 top-[26%] h-24 w-24 -translate-x-1/2 sm:h-28 sm:w-28"
           />
           <span className="absolute right-14 top-8 font-display text-2xl text-white/70">z z z</span>
         </motion.div>
