@@ -55,7 +55,7 @@ function WelcomePage() {
               {data.birthdayGirl.name}
             </motion.h1>
             <p className="mt-2 text-lg text-muted-foreground">
-              {data.birthdayGirl.tagline} — turning {data.birthdayGirl.age}!
+              {data.birthdayGirl.tagline}
             </p>
 
             <motion.div

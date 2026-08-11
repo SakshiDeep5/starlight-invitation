@@ -1,4 +1,5 @@
 import { Link, useRouterState } from "@tanstack/react-router";
+import { PawIcon } from "@/components/camp/TeddyBear";
 
 const links = [
   { to: "/welcome", label: "Welcome" },
@@ -21,9 +22,9 @@ export function CampNav() {
       <div className="glass mx-auto flex max-w-5xl items-center gap-1 overflow-x-auto rounded-full px-3 py-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         <Link
           to="/"
-          className="shrink-0 rounded-full px-3 py-1.5 font-display text-sm font-semibold text-primary"
+          className="flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1.5 font-display text-sm font-semibold text-primary"
         >
-          🧸 Camp
+          <PawIcon className="h-4 w-4" /> Camp
         </Link>
         {links.map((l) => (
           <Link

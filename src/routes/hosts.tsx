@@ -75,7 +75,7 @@ function HostsPage() {
                   style={{ transformStyle: "preserve-3d", perspective: 900 }}
                   className="glass rounded-3xl p-7"
                 >
-                  <span className="text-5xl">{h.emoji}</span>
+                  <TeddyBear className="mx-auto h-20 w-20" waving={i === 1} />
                   <h2 className="mt-3 font-display text-2xl font-semibold">{h.name}</h2>
                   <p className="text-xs uppercase tracking-[0.25em] text-primary">{h.role}</p>
                   <p className="mt-3 text-sm text-muted-foreground">{h.message}</p>

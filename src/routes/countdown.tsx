@@ -91,18 +91,27 @@ function CountdownPage() {
           transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut" }}
           className="relative mx-auto mt-16 w-72 sm:w-96"
         >
-          <svg viewBox="0 0 300 160" className="w-full">
-            <path
-              d="M40 90a110 110 0 00220 0 130 130 0 01-220 0z"
+          <svg viewBox="0 0 300 170" className="w-full">
+            <defs>
+              <mask id="crescent">
+                <rect width="300" height="170" fill="black" />
+                <circle cx="150" cy="80" r="72" fill="white" />
+                <circle cx="150" cy="30" r="72" fill="black" />
+              </mask>
+            </defs>
+            <rect
+              width="300"
+              height="170"
               fill="oklch(0.93 0.11 95)"
+              mask="url(#crescent)"
               opacity="0.95"
             />
           </svg>
           <TeddyBear
             sleeping
-            className="absolute left-1/2 top-0 h-28 w-28 -translate-x-1/2 -translate-y-1/2"
+            className="absolute bottom-16 left-1/2 h-28 w-28 -translate-x-1/2"
           />
-          <span className="absolute right-16 top-0 font-display text-2xl text-white/70">z z z</span>
+          <span className="absolute right-14 top-8 font-display text-2xl text-white/70">z z z</span>
         </motion.div>
       </div>
     </main>

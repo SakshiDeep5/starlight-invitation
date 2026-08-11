@@ -65,9 +65,9 @@ function FinalePage() {
           <button
             type="button"
             onClick={sendHug}
-            className="rounded-full bg-starlight px-8 py-4 font-display text-lg font-semibold text-night shadow-[var(--shadow-glow)] transition-transform hover:scale-105 active:scale-95"
+            className="inline-flex items-center gap-2 rounded-full bg-starlight px-8 py-4 font-display text-lg font-semibold text-night shadow-[var(--shadow-glow)] transition-transform hover:scale-105 active:scale-95"
           >
-            Send a Hug 🤗
+            <Heart className="h-5 w-5 fill-night" /> Send a Hug
           </button>
 
           <AnimatePresence>
