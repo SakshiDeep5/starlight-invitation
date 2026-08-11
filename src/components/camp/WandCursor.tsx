@@ -1,87 +1,71 @@
 import { useEffect, useRef } from "react";
 
-type Spark = { x: number; y: number; vx: number; vy: number; life: number; size: number; hue: number };
+type Spark = { x: number; y: number; life: number; size: number; hue: number };
 
 export function WandCursor() {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const dotRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
-    const fine = window.matchMedia("(pointer: fine)").matches;
-    if (fine) document.body.classList.add("wand-cursor");
+    if (window.matchMedia("(pointer: coarse)").matches) return;
+    document.body.classList.add("wand-cursor");
 
     const canvas = canvasRef.current!;
     const ctx = canvas.getContext("2d")!;
     let raf = 0;
     const sparks: Spark[] = [];
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const pos = { x: -100, y: -100 };
 
     const resize = () => {
-      canvas.width = window.innerWidth * dpr;
-      canvas.height = window.innerHeight * dpr;
-      canvas.style.width = `${window.innerWidth}px`;
-      canvas.style.height = `${window.innerHeight}px`;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
     };
     resize();
 
-    const emit = (x: number, y: number, amount: number, spread: number) => {
-      for (let i = 0; i < amount; i++) {
+    const move = (e: PointerEvent) => {
+      pos.x = e.clientX;
+      pos.y = e.clientY;
+      if (dotRef.current) {
+        dotRef.current.style.transform = `translate3d(${e.clientX - 14}px, ${e.clientY - 14}px, 0)`;
+      }
+      for (let i = 0; i < 2; i++) {
         sparks.push({
-          x: x + (Math.random() - 0.5) * spread,
-          y: y + (Math.random() - 0.5) * spread,
-          vx: (Math.random() - 0.5) * 0.9,
-          vy: (Math.random() - 0.5) * 0.9,
+          x: e.clientX + (Math.random() - 0.5) * 10,
+          y: e.clientY + (Math.random() - 0.5) * 10,
           life: 1,
-          size: Math.random() * 3.2 + 1.2,
+          size: Math.random() * 3 + 1.2,
           hue: 40 + Math.random() * 260,
         });
       }
-      if (sparks.length > 220) sparks.splice(0, sparks.length - 220);
+      if (sparks.length > 160) sparks.splice(0, sparks.length - 160);
     };
-
-    const move = (e: PointerEvent) => {
-      const touch = e.pointerType !== "mouse";
-      if (!touch && dotRef.current) {
-        dotRef.current.style.transform = `translate3d(${e.clientX - 14}px, ${e.clientY - 14}px, 0)`;
-      }
-      emit(e.clientX, e.clientY, touch ? 4 : 2, touch ? 16 : 10);
-    };
-
-    const down = (e: PointerEvent) => emit(e.clientX, e.clientY, 14, 26);
 
     const loop = () => {
-      ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
       for (let i = sparks.length - 1; i >= 0; i--) {
         const s = sparks[i]!;
         s.life -= 0.022;
-        s.x += s.vx;
-        s.y += s.vy + 0.35;
+        s.y += 0.35;
         if (s.life <= 0) {
           sparks.splice(i, 1);
           continue;
         }
         ctx.globalAlpha = Math.max(s.life, 0);
-        ctx.fillStyle = `hsl(${s.hue} 92% 78%)`;
-        ctx.shadowBlur = 12;
-        ctx.shadowColor = `hsl(${s.hue} 95% 70%)`;
+        ctx.fillStyle = `hsl(${s.hue} 90% 78%)`;
         ctx.beginPath();
         ctx.arc(s.x, s.y, s.size * s.life, 0, Math.PI * 2);
         ctx.fill();
       }
-      ctx.shadowBlur = 0;
       ctx.globalAlpha = 1;
       raf = requestAnimationFrame(loop);
     };
     loop();
 
-    window.addEventListener("pointermove", move, { passive: true });
-    window.addEventListener("pointerdown", down, { passive: true });
+    window.addEventListener("pointermove", move);
     window.addEventListener("resize", resize);
     return () => {
       document.body.classList.remove("wand-cursor");
       window.removeEventListener("pointermove", move);
-      window.removeEventListener("pointerdown", down);
       window.removeEventListener("resize", resize);
       cancelAnimationFrame(raf);
     };
@@ -89,7 +73,11 @@ export function WandCursor() {
 
   return (
     <>
-      <canvas ref={canvasRef} aria-hidden className="pointer-events-none fixed inset-0 z-[90]" />
+      <canvas
+        ref={canvasRef}
+        aria-hidden
+        className="pointer-events-none fixed inset-0 z-[90] hidden md:block"
+      />
       <div
         ref={dotRef}
         aria-hidden
