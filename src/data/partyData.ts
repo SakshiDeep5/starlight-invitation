@@ -2,6 +2,8 @@ import heroAria from "@/assets/hero-aria.jpg";
 import year1 from "@/assets/year1.jpg";
 import year2 from "@/assets/year2.jpg";
 import year3 from "@/assets/year3.jpg";
+import year4 from "@/assets/year4.jpg";
+import year5 from "@/assets/year5.jpg";
 
 export type Milestone = {
   id: string;
@@ -91,6 +93,20 @@ export const partyData: PartyData = {
       title: "Little Ranger",
       caption: "Now she pitches tents and counts every star.",
       image: year3,
+    },
+    {
+      id: "year-4",
+      year: "Year Four",
+      title: "Forest Explorer",
+      caption: "Compass in hand, she maps every mossy trail in the woods.",
+      image: year4,
+    },
+    {
+      id: "year-5",
+      year: "Year Five",
+      title: "Starlight Queen",
+      caption: "Crowned in stars, she rules the glade with kindness and giggles.",
+      image: year5,
     },
   ],
   schedule: [
