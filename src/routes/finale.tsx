@@ -13,5 +13,13 @@ export const Route = createFileRoute("/finale")({
       { property: "og:description", content: "Thank you for camping with us under the stars." },
     ],
   }),
-  component: FinaleSection,
+  component: Page,
 });
+
+function Page() {
+  return (
+    <main>
+      <FinaleSection />
+    </main>
+  );
+}

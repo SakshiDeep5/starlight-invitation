@@ -40,7 +40,7 @@ export function HostsSection() {
     : "https://www.google.com/maps";
 
   return (
-    <main className="relative min-h-screen px-4 py-14">
+    <section id="hosts" className="scroll-mt-20 relative min-h-screen px-4 py-14">
       <div className="mx-auto max-w-4xl text-center">
         <h1 className="font-display text-4xl font-bold sm:text-5xl">Meet the Camp Hosts</h1>
 
@@ -100,6 +100,6 @@ export function HostsSection() {
           </div>
         </div>
       </div>
-    </main>
+    </section>
   );
 }

@@ -13,5 +13,13 @@ export const Route = createFileRoute("/rsvp")({
       { property: "og:description", content: "Every little ranger needs an official camp pass." },
     ],
   }),
-  component: RsvpSection,
+  component: Page,
 });
+
+function Page() {
+  return (
+    <main>
+      <RsvpSection />
+    </main>
+  );
+}

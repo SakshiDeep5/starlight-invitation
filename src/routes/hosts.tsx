@@ -13,5 +13,13 @@ export const Route = createFileRoute("/hosts")({
       { property: "og:description", content: "Treasure-map directions to the picnic glade." },
     ],
   }),
-  component: HostsSection,
+  component: Page,
 });
+
+function Page() {
+  return (
+    <main>
+      <HostsSection />
+    </main>
+  );
+}

@@ -18,7 +18,7 @@ export function FinaleSection() {
   };
 
   return (
-    <main className="night-scene relative min-h-screen overflow-hidden px-4 py-16">
+    <section id="finale" className="scroll-mt-20 night-scene relative min-h-screen overflow-hidden px-4 py-16">
       <StarField count={120} />
 
       {[0, 1, 2].map((i) => (
@@ -79,6 +79,6 @@ export function FinaleSection() {
           Read the invitation again
         </Link>
       </div>
-    </main>
+    </section>
   );
 }

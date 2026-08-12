@@ -29,7 +29,7 @@ export function RsvpSection() {
   };
 
   return (
-    <main className="relative min-h-screen px-4 py-14">
+    <section id="rsvp" className="scroll-mt-20 relative min-h-screen px-4 py-14">
       <div className="mx-auto max-w-xl">
         <h1 className="text-center font-display text-4xl font-bold sm:text-5xl">
           Camp RSVP Ranger Pass
@@ -134,6 +134,6 @@ export function RsvpSection() {
           )}
         </motion.form>
       </div>
-    </main>
+    </section>
   );
 }

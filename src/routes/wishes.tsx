@@ -13,5 +13,13 @@ export const Route = createFileRoute("/wishes")({
       { property: "og:description", content: "Every wish becomes a lantern in the night sky." },
     ],
   }),
-  component: WishesSection,
+  component: Page,
 });
+
+function Page() {
+  return (
+    <main>
+      <WishesSection />
+    </main>
+  );
+}

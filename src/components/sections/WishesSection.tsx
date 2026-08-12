@@ -25,7 +25,7 @@ export function WishesSection() {
   };
 
   return (
-    <main className="night-scene relative min-h-screen overflow-hidden px-4 py-14">
+    <section id="wishes" className="scroll-mt-20 night-scene relative min-h-screen overflow-hidden px-4 py-14">
       <StarField count={90} />
 
       <AnimatePresence>
@@ -95,6 +95,6 @@ export function WishesSection() {
               ))}
         </div>
       </div>
-    </main>
+    </section>
   );
 }
